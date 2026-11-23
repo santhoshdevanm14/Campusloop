@@ -1,0 +1,34 @@
+Lost and Found Matcher - Summary
+================================
+Run mode: MOCK (offline fake LLM, not Gemini)
+Lost reports read: 15   Found reports read: 15   Skipped rows: 0
+LLM calls this run: 30   Cache hits: 0
+
+Likely matches:           10
+Possible matches:         3
+Reports with no match:    3
+Unclaimed found items:    4
+
+Found items wanted by more than one report: 2
+  F01 is wanted by L01, L12
+  F14 is wanted by L12, L14
+Reports flagged for manual review: none
+
+Before you hand anything over
+-----------------------------
+A suggested match is NOT proof of ownership. Python only compared the words in two reports.
+L01-F01 (likely): ask the claimant for a detail that is not in either report, such as the lock-screen image, the contents or the serial number.
+L14-F14 (likely): ask the claimant for a detail that is not in either report, such as the lock-screen image, the contents or the serial number.
+L02-F02 (likely): ask the claimant for a detail that is not in either report, such as the lock-screen image, the contents or the serial number.
+L03-F03 (likely): ask the claimant for a detail that is not in either report, such as the lock-screen image, the contents or the serial number.
+L04-F04 (likely): ask the claimant for a detail that is not in either report, such as the lock-screen image, the contents or the serial number.
+L05-F05 (likely): ask the claimant for a detail that is not in either report, such as the lock-screen image, the contents or the serial number.
+L06-F06 (likely): ask the claimant for a detail that is not in either report, such as the lock-screen image, the contents or the serial number.
+L07-F07 (likely): ask the claimant for a detail that is not in either report, such as the lock-screen image, the contents or the serial number.
+L08-F08 (likely): ask the claimant for a detail that is not in either report, such as the lock-screen image, the contents or the serial number.
+L12-F01 (likely): ask the claimant for a detail that is not in either report, such as the lock-screen image, the contents or the serial number.
+L12-F14 (possible): ask the claimant for a detail that is not in either report, such as the lock-screen image, the contents or the serial number.
+L09-F09 (possible): ask the claimant for a detail that is not in either report, such as the lock-screen image, the contents or the serial number.
+L11-F11 (possible): ask the claimant for a detail that is not in either report, such as the lock-screen image, the contents or the serial number.
+F01 has 2 claimants (L01, L12): ask EACH claimant for a detail not in either report before returning it.
+F14 has 2 claimants (L12, L14): ask EACH claimant for a detail not in either report before returning it.

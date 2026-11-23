@@ -1,0 +1,13 @@
+# secrets: the API key lives in an environment variable, never in the repo
+.env
+*.env
+
+# python junk
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+.venv/
+
+# NOTE: outputs/llm_cache.jsonl is NOT ignored on purpose.
+# It is the proof that each report was sent to the LLM once.

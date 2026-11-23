@@ -1,0 +1,10 @@
+lost_id,found_id,level,score,reasons,double_claim
+L01,F01,likely,5,colour black=black (+2); brand Samsung=Samsung (+2); place library=library (+1); gap 0 days,yes
+L02,F02,likely,3,colour blue=blue (+2); place canteen=canteen (+1); gap 0 days,no
+L03,F03,likely,3,colour brown=brown (+2); place auditorium=auditorium (+1); gap 0 days,no
+L04,F04,likely,3,colour white=white (+2); place computer lab=computer lab (+1); gap 0 days,no
+L05,F05,likely,3,colour red=red (+2); place bus stop=bus stop (+1); gap 0 days,no
+L06,F06,likely,3,brand Casio=Casio (+2); place classroom block=classroom block (+1); gap 0 days,no
+L07,F07,likely,3,colour silver=silver (+2); place sports ground=sports ground (+1); gap 0 days,no
+L08,F08,likely,3,colour black=black (+2); place library=library (+1); gap 0 days,no
+L12,F01,likely,3,colour black=black (+2); place library=library (+1); gap 5 days,yes

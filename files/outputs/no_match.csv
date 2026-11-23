@@ -1,0 +1,7 @@
+id,date,report,reason
+L09,2026-11-07,I lost my college ID card near the cafeteria.,no found report of the same item
+L10,2026-11-07,I cannot find my green spectacles. I may have left them somewhere.,no found report of the same item
+L11,2026-11-08,My keys are missing from the parking area.,no found report of the same item
+L13,2026-10-02,I lost a pink wallet in the canteen.,all same-item pairs rejected: more than 30 days apart (33 days) with F03
+L14,2026-11-09,I lost my black Apple phone near the library.,all same-item pairs rejected: brand clash (Apple vs Samsung) with F01
+L15,2026-11-09,I lost a small black pouch in the library.,"item is other, never matched automatically"

@@ -1,0 +1,4 @@
+id,date,report,reason
+L10,2026-11-07,I cannot find my green spectacles. I may have left them somewhere.,all same-item pairs rejected: colour clash (green vs yellow) with F10
+L13,2026-10-02,I lost a pink wallet in the canteen.,all same-item pairs rejected: more than 30 days apart (33 days) with F03; more than 30 days apart (38 days) with F13
+L15,2026-11-09,I lost a small black pouch in the library.,"item is other, never matched automatically"

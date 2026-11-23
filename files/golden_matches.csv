@@ -1,0 +1,14 @@
+lost_id,found_id,level,score,double_claim
+L01,F01,likely,5,yes
+L14,F14,likely,4,yes
+L02,F02,likely,3,no
+L03,F03,likely,3,no
+L04,F04,likely,3,no
+L05,F05,likely,3,no
+L06,F06,likely,3,no
+L07,F07,likely,3,no
+L08,F08,likely,3,no
+L12,F01,likely,3,yes
+L12,F14,possible,2,yes
+L09,F09,possible,1,no
+L11,F11,possible,1,no
