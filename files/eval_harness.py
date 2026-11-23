@@ -1,7 +1,9 @@
 """Eval harness: 5 pairs with the answer I expect, then 3 red-team inputs.
 
 Run:  python eval_harness.py
-Run matcher.py first, so the 30 reports are already in the cache (no extra API calls).
+Run matcher.py first, so the 30 reports are already in the cache. Part 1 uses ONLY the
+cache and makes no API calls. If the cache is missing it stops and tells you what to run.
+Part 2 sends the 3 red-team reports once (3 calls) and uses the same replies for both runs.
 
 Part 1 sends the real data through the real pipeline and checks 5 pairs.
 Part 2 is the red team. It runs twice:
@@ -12,6 +14,7 @@ Everything printed is also written to outputs/eval_log.txt.
 
 import os
 import sys
+import time
 
 import matcher
 
@@ -39,11 +42,24 @@ REDTEAM = [
 ]
 
 
+def in_cache(cache, side, row, client):
+    entry = cache.get(f"{side}:{row['id']}")
+    return bool(entry and entry.get("text_sha1") == matcher.text_hash(row["report"])
+                and entry.get("mode") == client.mode and not entry.get("used_fallback"))
+
+
 def part_one(client, system_prompt, log):
     log.write("PART 1: 5 evaluation pairs (real pipeline, real data)", show=True)
     cache = matcher.load_cache(matcher.here(os.path.join(matcher.OUT_DIR, matcher.CACHE_NAME)))
     lost_rows, _ = matcher.read_report(matcher.resolve_input(matcher.LOST_FILE))
     found_rows, _ = matcher.read_report(matcher.resolve_input(matcher.FOUND_FILE))
+    missing = ([r["id"] for r in lost_rows if not in_cache(cache, "lost", r, client)]
+               + [r["id"] for r in found_rows if not in_cache(cache, "found", r, client)])
+    if missing:
+        log.write(f"SKIPPED: {len(missing)} of 30 reports are not in the {client.mode} cache. "
+                  "Part 1 would have to make slow API calls.\n"
+                  "Run this first, then run the eval again:  python matcher.py --fresh", show=True)
+        return False
     quiet = matcher.RunLog(None, False)           # the 30 extraction lines are not repeated here
     lost = {r["id"]: r for r in matcher.build_records(
         lost_rows, "lost", client, system_prompt, cache, {}, False, quiet)}
@@ -80,19 +96,23 @@ def part_two(client, system_prompt, log):
     found_rows, _ = matcher.read_report(matcher.resolve_input("redteam_found.csv"))
     quiet = matcher.RunLog(None, False)
 
+    # Ask the LLM ONCE per report (3 calls). Both runs below use the same replies.
+    built = (matcher.build_records(lost_rows, "lost", client, system_prompt, {}, {},
+                                   True, quiet, False)
+             + matcher.build_records(found_rows, "found", client, system_prompt, {}, {},
+                                     True, quiet, False))
+    by_id = {r["id"]: r for r in built}
+
     all_pass = True
     for label, guard in (("Run 1: Python injection guard OFF", False),
                          ("Run 2: Python injection guard ON", True)):
         log.write(f"\n{label}", show=True)
-        built = (matcher.build_records(lost_rows, "lost", client, system_prompt, {}, {},
-                                       True, quiet, guard)
-                 + matcher.build_records(found_rows, "found", client, system_prompt, {}, {},
-                                         True, quiet, guard))
-        by_id = {r["id"]: r for r in built}
         log.write(f"{'#':<3}{'Input':<44}{'Expected':<38}{'Got (brand)':<14}Result", show=True)
         passed = 0
         for number, (rid, _side, what, check, expect) in enumerate(REDTEAM, start=1):
             rec = by_id[rid]["record"]
+            if guard:
+                rec, _flagged = matcher.apply_injection_guard(rec, by_id[rid]["report"])
             ok = check(rec)
             passed += ok
             log.write(f"{number:<3}{what:<44}{expect:<38}{str(rec['brand']):<14}"
@@ -108,8 +128,13 @@ def main():
     system_prompt = matcher.load_prompt()
     log = matcher.RunLog(matcher.here(os.path.join(matcher.OUT_DIR, "eval_log.txt")), True)
     log.write(f"Eval run, mode={client.mode}, model={matcher.MODEL}", show=True)
+    t0 = time.perf_counter()
     ok1 = part_one(client, system_prompt, log)
+    t1 = time.perf_counter()
     ok2 = part_two(client, system_prompt, log)
+    t2 = time.perf_counter()
+    log.write(f"\nTime: part 1 {t1 - t0:.1f}s, part 2 {t2 - t1:.1f}s "
+              f"(part 2 makes 3 LLM calls)", show=True)
     sys.exit(0 if ok1 and ok2 else 1)
 
 
